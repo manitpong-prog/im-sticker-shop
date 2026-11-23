@@ -25,32 +25,12 @@ const PAGE_DELAY_MS = 2000;
 
 // 📝 ใส่ลิงก์สินค้าที่ต้องการดึงเองตรงนี้
 const manualLinks = [
-  {
-    link: 'https://line.me/S/sticker/36640668',
-    promo_price: 15,
-    promo_end_date: '2026-11-01',
-  },
-  {
-    link: 'https://line.me/S/sticker/37593925',
-    promo_price: 15,
-    promo_end_date: '2026-11-04',
-  },
-  {
-    link: 'https://line.me/S/sticker/37638420',
-    promo_price: 15,
-    promo_end_date: '2026-11-06',
-  },
-  {
-    link: 'https://line.me/S/sticker/37436077',
+ {
+    link: 'https://line.me/S/sticker/38102556',
     promo_price: 12,
-    promo_end_date: '2026-11-02',
+    promo_end_date: '2026-11-24',
   },
-  {
-    link: 'https://line.me/S/sticker/37478673',
-    promo_price: 12,
-    promo_end_date: '2026-11-01',
-  },
-    
+        
 ];
 // ==========================================
 
