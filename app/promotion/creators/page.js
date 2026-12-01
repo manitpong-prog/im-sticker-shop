@@ -26,6 +26,10 @@ const stickerPromo15Authors = [
     name: 'chonpicha',
     url: 'https://line.me/S/shop/sticker/author/4279489/',
   },
+  {
+    name: 'Pitti Ant',
+    url: 'https://line.me/S/shop/sticker/author/4744837/',
+  },
 ];
 
 const stickerPromo12Authors = [
