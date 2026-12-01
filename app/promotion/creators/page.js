@@ -203,7 +203,7 @@ export default function PromotionCreatorsPage() {
                 title="โปรอิโมจิรวมผลงาน"
                 priceText="❤️‍🔥 เฉพาะ 70© ลายละ 20 บาท ❤️‍🔥"
                 description="อิโมจิทุกลายในลิงก์นี้"
-                endDateText="📌 ลดถึง 30/11/69"
+                endDateText="📌 ลดถึง 31/12/69"
               >
                 <AuthorLinkList
                   items={emojiPromo20Authors}
