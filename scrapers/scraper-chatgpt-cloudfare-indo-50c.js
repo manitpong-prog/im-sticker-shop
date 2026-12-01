@@ -6,9 +6,9 @@ const supabase = createClient('https://mtmpzbsatolmuttzdxet.supabase.co', 'sb_pu
 // === CONFIG ===
 const TABLE_NAME = 'test_indo';
 const CATEGORY = 'top_50c_indo';
-const BASE_URL = 'https://store.line.me/stickershop/showcase/new_creators/en?category=2000';
+const BASE_URL = 'https://store.line.me/stickershop/author/139380/en';
 
-const START_PAGE = 5;
+const START_PAGE = 1;
 const END_PAGE = 1;
 
 const TARGET_PRICE = 12000;
@@ -33,7 +33,7 @@ async function runScraperIndo50cAnimated() {
 
   try {
     for (let pageNum = START_PAGE; pageNum >= END_PAGE; pageNum--) {
-      const pageUrl = `${BASE_URL}&page=${pageNum}`;
+      const pageUrl = `${BASE_URL}?page=${pageNum}`;
 
       console.log(`\n🌐 กำลังสแกนหน้ารวม: [${pageNum}] - ${pageUrl}`);
 

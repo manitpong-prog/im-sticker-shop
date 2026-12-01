@@ -22,6 +22,10 @@ const stickerPromo15Authors = [
     name: 'iM Sticker',
     url: 'https://line.me/S/shop/sticker/author/3443037/',
   },
+  {
+    name: 'chonpicha',
+    url: 'https://line.me/S/shop/sticker/author/4279489/',
+  },
 ];
 
 const stickerPromo12Authors = [
@@ -153,7 +157,7 @@ export default function PromotionCreatorsPage() {
             </h2>
 
             <p className="mt-4 text-xl font-black text-[#06C755]">
-              ตั้งแต่วันนี้ - 30 พฤศจิกายน 2569
+              ตั้งแต่วันนี้ - 31 ธันวาคม 2569
             </p>
 
             <p className="mt-2 text-sm leading-7 text-slate-500">
@@ -171,7 +175,7 @@ export default function PromotionCreatorsPage() {
                 title="โปรรวมผลงาน"
                 priceText="❤️‍🔥 50© ลายละ 15 บาท ❤️‍🔥"
                 description="ทุกลายในลิงก์นี้"
-                endDateText="📌 ลดถึง 30/11/69"
+                endDateText="📌 ลดถึง 31/12/69"
               >
                 <AuthorLinkList
                   items={stickerPromo15Authors}
@@ -183,7 +187,7 @@ export default function PromotionCreatorsPage() {
                 title="โปรรวมผลงาน"
                 priceText="❤️‍🔥 เฉพาะ 50© ลายละ 12 บาท ❤️‍🔥"
                 description="ทุกลายในลิงก์นี้"
-                endDateText="📌 ลดถึง 30/11/69"
+                endDateText="📌 ลดถึง 31/12/69"
               >
                 <AuthorLinkList
                   items={stickerPromo12Authors}

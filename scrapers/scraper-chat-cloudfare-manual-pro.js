@@ -26,11 +26,11 @@ const PAGE_DELAY_MS = 2000;
 // 📝 ใส่ลิงก์สินค้าที่ต้องการดึงเองตรงนี้
 const manualLinks = [
  {
-    link: 'https://line.me/S/sticker/38102556',
-    promo_price: 12,
-    promo_end_date: '2026-11-24',
+    link: 'https://line.me/S/sticker/37568894',
+    promo_price: 15,
+    promo_end_date: '2026-12-07',
   },
-        
+               
 ];
 // ==========================================
 
