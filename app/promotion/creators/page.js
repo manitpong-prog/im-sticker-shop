@@ -45,6 +45,10 @@ const stickerPromo12Authors = [
     name: 'Devil',
     url: 'https://line.me/S/shop/sticker/author/5658706/',
   },
+  {
+    name: 'บีพี สตูดิโอ',
+    url: 'https://line.me/S/shop/sticker/author/6219074/',
+  },
 ];
 
 const emojiPromo20Authors = [
