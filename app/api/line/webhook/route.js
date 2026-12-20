@@ -11,6 +11,43 @@ export const dynamic = 'force-dynamic';
 const SITE_URL = 'https://www.imstickerpro.shop';
 const MAX_PRODUCTS = 8;
 
+// คำค้นหาสำหรับระบบแนะนำวิธีสั่งซื้อ
+const PURCHASE_KEYWORDS = [
+  'ซื้อยังไง',
+  'สั่งซื้อยังไง',
+  'วิธีสั่งซื้อ',
+  'อยากซื้อสติ๊กเกอร์',
+  'ซื้อสติ๊กเกอร์ไลน์',
+  'ซื้ออิโมจิ',
+  'ซื้ออีโมจิ',
+  'ซื้อธีม',
+  'ขั้นตอนการซื้อ',
+];
+
+// ข้อความแนะนำวิธีสั่งซื้อ
+function createPurchaseGuideMessage() {
+  return {
+    type: 'text',
+    text:
+      '🛍️ วิธีสั่งซื้อสติ๊กเกอร์ อิโมจิ และธีม LINE\n\n' +
+      'สามารถเลือกซื้อสินค้าได้ 2 ช่องทาง\n\n' +
+      '1. เลือกสินค้าจาก LINE STORE\n' +
+      'เลือกสติ๊กเกอร์ อิโมจิ หรือธีมที่ต้องการจาก LINE STORE ภายในแอป LINE\n\n' +
+      '2. เลือกสินค้าจากเว็บไซต์ร้าน\n' +
+      'เลือกสินค้าจากเว็บไซต์โปรโมชั่นของร้าน\n' +
+      `${SITE_URL}/promotion\n\n` +
+      '📌 ขั้นตอนการสั่งซื้อ\n\n' +
+      '① เลือกสินค้าที่ต้องการจากช่องทางใดช่องทางหนึ่ง\n\n' +
+      '② ส่งลิงก์สินค้าที่ต้องการซื้อให้แอดมิน พร้อม QR Code ของบัญชี LINE ของผู้ที่จะได้รับของขวัญ\n\n' +
+      '③ เมื่อเลือกสินค้าครบแล้ว แจ้งแอดมินว่า "รวมยอดได้เลย" แอดมินจะสรุปราคาและแจ้งเลขบัญชีสำหรับโอนเงิน\n\n' +
+      '④ หลังจากตรวจสอบยอดชำระเรียบร้อย แอดมินจะจัดส่งของขวัญผ่านระบบส่งของขวัญของ LINE\n\n' +
+      '⑤ หากไม่ได้รับข้อความแจ้งเตือน อาจเกิดจากการตั้งค่าความปลอดภัยของบัญชี LINE สามารถเข้าไปตรวจสอบได้ที่ กล่องของขวัญ (Gift Box)\n\n' +
+      '💬 ไม่แน่ใจว่าจะเลือกสินค้าอย่างไร?\n' +
+      'สามารถติดต่อสอบถามแอดมินได้ เรายินดีช่วยแนะนำครับ\n\n' +
+      'ขอบคุณที่ใช้บริการ iM Sticker Shop ❤️',
+  };
+}
+
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -121,7 +158,7 @@ async function getPromotionProducts() {
     .slice(0, MAX_PRODUCTS);
 }
 
-// การ์ดสินค้าโปรโมชั่น (ปรับให้กะทัดรัดลงอีก)
+// การ์ดสินค้าโปรโมชั่น
 function createProductBubble(product) {
   const imageUrl = getValidImageUrl(product);
   const priceInfo = product.priceInfo;
@@ -354,12 +391,26 @@ export async function POST(request) {
       if (event.deliveryContext?.isRedelivery) continue;
 
       const messageText = event.message.text.trim();
-
-      if (!['โปร', 'โปรโมชั่น'].includes(messageText)) continue;
-
       const replyToken = event.replyToken;
 
       if (!replyToken) continue;
+
+      // ตรวจสอบคำถามเกี่ยวกับวิธีสั่งซื้อ
+      const isPurchaseQuestion = PURCHASE_KEYWORDS.some(keyword =>
+        messageText.includes(keyword)
+      );
+
+      if (isPurchaseQuestion) {
+        await replyToLine(
+          replyToken,
+          createPurchaseGuideMessage()
+        );
+
+        continue;
+      }
+
+      // ระบบตอบกลับโปรโมชั่นเดิม
+      if (!['โปร', 'โปรโมชั่น'].includes(messageText)) continue;
 
       const products = await getPromotionProducts();
 
