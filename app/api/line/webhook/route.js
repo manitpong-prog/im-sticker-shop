@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const SITE_URL = 'https://www.imstickerpro.shop';
-const MAX_PRODUCTS = 6;
+const MAX_PRODUCTS = 8;
 
 // เชื่อมต่อ Supabase ด้วย Environment Variables
 function getSupabase() {
@@ -239,6 +239,69 @@ function createProductBubble(product) {
   return bubble;
 }
 
+// สร้าง Flex Bubble สำหรับดูโปรโมชั่นทั้งหมด
+function createMorePromotionsBubble() {
+  return {
+    type: 'bubble',
+    size: 'mega',
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '24px',
+      spacing: 'lg',
+      justifyContent: 'center',
+      alignItems: 'center',
+      contents: [
+        {
+          type: 'text',
+          text: 'iM Sticker Shop',
+          color: '#16A34A',
+          weight: 'bold',
+          size: 'sm',
+          align: 'center',
+        },
+        {
+          type: 'text',
+          text: 'ดูสินค้าลดราคาเพิ่มเติม',
+          weight: 'bold',
+          size: 'xl',
+          wrap: true,
+          align: 'center',
+        },
+        {
+          type: 'separator',
+          margin: 'md',
+        },
+        {
+          type: 'text',
+          text: 'พบกับสินค้า LINE Sticker, Emoji และ Theme ราคาพิเศษอีกมากมาย',
+          size: 'sm',
+          color: '#777777',
+          wrap: true,
+          align: 'center',
+        },
+      ],
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '16px',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#16A34A',
+          action: {
+            type: 'uri',
+            label: 'ดูโปรโมชั่นทั้งหมด',
+            uri: `${SITE_URL}/promotion`,
+          },
+        },
+      ],
+    },
+  };
+}
+
 // ส่งข้อความกลับไปยัง LINE
 async function replyToLine(replyToken, message) {
   const accessToken = process.env.LINE_CHANNEL_ACCESS_TOKEN;
@@ -315,11 +378,15 @@ export async function POST(request) {
         continue;
       }
 
-      const bubbles = products.map(createProductBubble);
+      // สร้างการ์ดสินค้า 8 รายการ และเพิ่มการ์ดดูโปรโมชั่นทั้งหมดเป็นใบสุดท้าย
+      const bubbles = [
+        ...products.map(createProductBubble),
+        createMorePromotionsBubble(),
+      ];
 
       await replyToLine(replyToken, {
         type: 'flex',
-        altText: `โปรโมชั่นจากครีเอเตอร์ ${products.length} รายการ`,
+        altText: `โปรโมชั่นจากครีเอเตอร์ ${products.length} รายการ พร้อมดูโปรโมชั่นทั้งหมด`,
         contents: {
           type: 'carousel',
           contents: bubbles,
