@@ -121,7 +121,7 @@ async function getPromotionProducts() {
     .slice(0, MAX_PRODUCTS);
 }
 
-// การ์ดสินค้าโปรโมชั่น (ปรับขนาดให้กะทัดรัดขึ้น)
+// การ์ดสินค้าโปรโมชั่น (ปรับให้กะทัดรัดลงอีก)
 function createProductBubble(product) {
   const imageUrl = getValidImageUrl(product);
   const priceInfo = product.priceInfo;
@@ -131,7 +131,7 @@ function createProductBubble(product) {
       type: 'text',
       text: product.name || 'สินค้า LINE Sticker',
       weight: 'bold',
-      size: 'md',
+      size: 'sm',
       wrap: true,
       maxLines: 2,
     },
@@ -141,11 +141,11 @@ function createProductBubble(product) {
       color: '#16A34A',
       size: 'xs',
       weight: 'bold',
-      margin: 'sm',
+      margin: 'xs',
     },
     {
       type: 'separator',
-      margin: 'md',
+      margin: 'sm',
     },
   ];
 
@@ -157,14 +157,14 @@ function createProductBubble(product) {
         color: '#999999',
         size: 'xs',
         decoration: 'line-through',
-        margin: 'sm',
+        margin: 'xs',
       },
       {
         type: 'text',
         text: `ราคาพิเศษ ${formatPrice(priceInfo.finalPrice)}`,
         color: '#E53935',
         weight: 'bold',
-        size: 'lg',
+        size: 'md',
         margin: 'xs',
       }
     );
@@ -174,8 +174,8 @@ function createProductBubble(product) {
       text: `ราคา ${formatPrice(priceInfo.finalPrice)}`,
       color: '#E53935',
       weight: 'bold',
-      size: 'lg',
-      margin: 'sm',
+      size: 'md',
+      margin: 'xs',
     });
   }
 
@@ -187,7 +187,7 @@ function createProductBubble(product) {
       text: `หมดโปรโมชั่น ${promoDate}`,
       size: 'xs',
       color: '#888888',
-      margin: 'sm',
+      margin: 'xs',
       wrap: true,
     });
   }
@@ -198,7 +198,7 @@ function createProductBubble(product) {
     body: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '14px',
+      paddingAll: '10px',
       spacing: 'xs',
       contents: bodyContents,
     },
@@ -206,7 +206,7 @@ function createProductBubble(product) {
       type: 'box',
       layout: 'vertical',
       spacing: 'xs',
-      paddingAll: '12px',
+      paddingAll: '8px',
       contents: [
         {
           type: 'button',
@@ -244,8 +244,8 @@ function createMorePromotionsBubble() {
     body: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '20px',
-      spacing: 'md',
+      paddingAll: '14px',
+      spacing: 'sm',
       justifyContent: 'center',
       alignItems: 'center',
       contents: [
@@ -254,20 +254,20 @@ function createMorePromotionsBubble() {
           text: 'iM Sticker Shop',
           color: '#16A34A',
           weight: 'bold',
-          size: 'sm',
+          size: 'xs',
           align: 'center',
         },
         {
           type: 'text',
           text: 'ดูสินค้าลดราคาเพิ่มเติม',
           weight: 'bold',
-          size: 'lg',
+          size: 'md',
           wrap: true,
           align: 'center',
         },
         {
           type: 'separator',
-          margin: 'sm',
+          margin: 'xs',
         },
         {
           type: 'text',
@@ -282,7 +282,7 @@ function createMorePromotionsBubble() {
     footer: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '12px',
+      paddingAll: '8px',
       contents: [
         {
           type: 'button',
