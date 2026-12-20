@@ -11,7 +11,6 @@ export const dynamic = 'force-dynamic';
 const SITE_URL = 'https://www.imstickerpro.shop';
 const MAX_PRODUCTS = 8;
 
-// เชื่อมต่อ Supabase ด้วย Environment Variables
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -23,7 +22,6 @@ function getSupabase() {
   return createClient(url, key);
 }
 
-// ตรวจสอบลายเซ็นจาก LINE
 function verifySignature(body, signature) {
   const secret = process.env.LINE_CHANNEL_SECRET;
 
@@ -41,7 +39,6 @@ function verifySignature(body, signature) {
   return timingSafeEqual(expected, received);
 }
 
-// ตรวจสอบ URL รูปภาพ
 function getValidImageUrl(product) {
   const images = normalizeImageList(product.image_list);
 
@@ -67,7 +64,6 @@ function getValidImageUrl(product) {
   return null;
 }
 
-// จัดการวันหมดโปรโมชั่น
 function getPromoDate(date) {
   if (!date) return null;
 
@@ -78,7 +74,6 @@ function getPromoDate(date) {
   return formatPromoDate(date);
 }
 
-// ดึงสินค้าลดราคาจาก Supabase
 async function getPromotionProducts() {
   const supabase = getSupabase();
 
@@ -126,7 +121,7 @@ async function getPromotionProducts() {
     .slice(0, MAX_PRODUCTS);
 }
 
-// สร้าง Flex Bubble สำหรับสินค้าแต่ละรายการ
+// การ์ดสินค้าโปรโมชั่น (ปรับขนาดให้กะทัดรัดขึ้น)
 function createProductBubble(product) {
   const imageUrl = getValidImageUrl(product);
   const priceInfo = product.priceInfo;
@@ -136,7 +131,7 @@ function createProductBubble(product) {
       type: 'text',
       text: product.name || 'สินค้า LINE Sticker',
       weight: 'bold',
-      size: 'lg',
+      size: 'md',
       wrap: true,
       maxLines: 2,
     },
@@ -146,11 +141,11 @@ function createProductBubble(product) {
       color: '#16A34A',
       size: 'xs',
       weight: 'bold',
-      margin: 'md',
+      margin: 'sm',
     },
     {
       type: 'separator',
-      margin: 'lg',
+      margin: 'md',
     },
   ];
 
@@ -160,17 +155,17 @@ function createProductBubble(product) {
         type: 'text',
         text: `ราคาปกติ ${formatPrice(priceInfo.originalPrice)}`,
         color: '#999999',
-        size: 'sm',
+        size: 'xs',
         decoration: 'line-through',
-        margin: 'md',
+        margin: 'sm',
       },
       {
         type: 'text',
         text: `ราคาพิเศษ ${formatPrice(priceInfo.finalPrice)}`,
         color: '#E53935',
         weight: 'bold',
-        size: 'xl',
-        margin: 'sm',
+        size: 'lg',
+        margin: 'xs',
       }
     );
   } else {
@@ -179,8 +174,8 @@ function createProductBubble(product) {
       text: `ราคา ${formatPrice(priceInfo.finalPrice)}`,
       color: '#E53935',
       weight: 'bold',
-      size: 'xl',
-      margin: 'md',
+      size: 'lg',
+      margin: 'sm',
     });
   }
 
@@ -192,7 +187,7 @@ function createProductBubble(product) {
       text: `หมดโปรโมชั่น ${promoDate}`,
       size: 'xs',
       color: '#888888',
-      margin: 'md',
+      margin: 'sm',
       wrap: true,
     });
   }
@@ -203,19 +198,21 @@ function createProductBubble(product) {
     body: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '16px',
-      spacing: 'sm',
+      paddingAll: '14px',
+      spacing: 'xs',
       contents: bodyContents,
     },
     footer: {
       type: 'box',
       layout: 'vertical',
-      spacing: 'sm',
+      spacing: 'xs',
+      paddingAll: '12px',
       contents: [
         {
           type: 'button',
           style: 'primary',
           color: '#16A34A',
+          height: 'sm',
           action: {
             type: 'uri',
             label: 'ดูสินค้า / สั่งซื้อ',
@@ -239,7 +236,7 @@ function createProductBubble(product) {
   return bubble;
 }
 
-// สร้าง Flex Bubble สำหรับดูโปรโมชั่นทั้งหมด
+// การ์ดดูโปรโมชั่นเพิ่มเติม
 function createMorePromotionsBubble() {
   return {
     type: 'bubble',
@@ -247,8 +244,8 @@ function createMorePromotionsBubble() {
     body: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '24px',
-      spacing: 'lg',
+      paddingAll: '20px',
+      spacing: 'md',
       justifyContent: 'center',
       alignItems: 'center',
       contents: [
@@ -264,18 +261,18 @@ function createMorePromotionsBubble() {
           type: 'text',
           text: 'ดูสินค้าลดราคาเพิ่มเติม',
           weight: 'bold',
-          size: 'xl',
+          size: 'lg',
           wrap: true,
           align: 'center',
         },
         {
           type: 'separator',
-          margin: 'md',
+          margin: 'sm',
         },
         {
           type: 'text',
           text: 'พบกับสินค้า LINE Sticker, Emoji และ Theme ราคาพิเศษอีกมากมาย',
-          size: 'sm',
+          size: 'xs',
           color: '#777777',
           wrap: true,
           align: 'center',
@@ -285,12 +282,13 @@ function createMorePromotionsBubble() {
     footer: {
       type: 'box',
       layout: 'vertical',
-      paddingAll: '16px',
+      paddingAll: '12px',
       contents: [
         {
           type: 'button',
           style: 'primary',
           color: '#16A34A',
+          height: 'sm',
           action: {
             type: 'uri',
             label: 'ดูโปรโมชั่นทั้งหมด',
@@ -302,7 +300,6 @@ function createMorePromotionsBubble() {
   };
 }
 
-// ส่งข้อความกลับไปยัง LINE
 async function replyToLine(replyToken, message) {
   const accessToken = process.env.LINE_CHANNEL_ACCESS_TOKEN;
 
@@ -334,7 +331,6 @@ async function replyToLine(replyToken, message) {
   }
 }
 
-// รับ Webhook จาก LINE
 export async function POST(request) {
   try {
     const rawBody = await request.text();
@@ -355,12 +351,10 @@ export async function POST(request) {
       if (event.type !== 'message') continue;
       if (event.message?.type !== 'text') continue;
 
-      // ป้องกันการตอบข้อความซ้ำจาก Redelivery
       if (event.deliveryContext?.isRedelivery) continue;
 
       const messageText = event.message.text.trim();
 
-      // รองรับคำว่า โปร และ โปรโมชั่น
       if (!['โปร', 'โปรโมชั่น'].includes(messageText)) continue;
 
       const replyToken = event.replyToken;
@@ -378,7 +372,6 @@ export async function POST(request) {
         continue;
       }
 
-      // สร้างการ์ดสินค้า 8 รายการ และเพิ่มการ์ดดูโปรโมชั่นทั้งหมดเป็นใบสุดท้าย
       const bubbles = [
         ...products.map(createProductBubble),
         createMorePromotionsBubble(),
