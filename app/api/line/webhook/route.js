@@ -20,7 +20,6 @@ const PURCHASE_KEYWORDS = [
   'สั่งซื้อยังไง',
   'สั่งซื้อ',
   'ซื้อ',
-  'ซื้อยังไง',
   'ซื้อแบบไหน',
   'วิธีซื้อ',
   'วิธีสั่งซื้อ',
@@ -36,12 +35,29 @@ const PURCHASE_KEYWORDS = [
   'ซื้อสินค้า',
 ];
 
+// คำค้นหาสำหรับระบบตอบตารางราคาปกติ
+const PRICE_KEYWORDS = [
+  'ราคา',
+  'ราคาเท่าไหร่',
+  'ราคาปกติ',
+  'สอบถามราคา',
+  'ขอทราบราคา',
+  'ตารางราคา',
+  'สติ๊กเกอร์กี่บาท',
+  'สติกเกอร์กี่บาท',
+  'ธีมกี่บาท',
+  'อิโมจิกี่บาท',
+  'อีโมจิกี่บาท',
+  'เมโลดี้กี่บาท',
+  'ค่าบริการ',
+];
+
 // ข้อความแนะนำวิธีสั่งซื้อ
 function createPurchaseGuideMessage() {
   return {
     type: 'text',
     text:
-      '🛍️ วิธีสั่งซื้อสติ๊กเกอร์ อิโมจิ ธีม แบะเมโลดี้ไลน์ LINE\n\n' +
+      '🛍️ วิธีสั่งซื้อสติ๊กเกอร์ อิโมจิ ธีม และเมโลดี้ LINE\n\n' +
       'สามารถเลือกซื้อสินค้าได้ 2 ช่องทาง\n\n' +
       '1. เลือกสินค้าจาก LINE STORE\n' +
       'เลือกสติ๊กเกอร์ อิโมจิ ธีม หรือเมโลดี้ที่ต้องการจาก LINE STORE ภายในแอป LINE\n\n' +
@@ -57,6 +73,31 @@ function createPurchaseGuideMessage() {
       '💬 ไม่แน่ใจว่าจะเลือกสินค้าอย่างไร?\n' +
       'สามารถติดต่อสอบถามแอดมินได้ เรายินดีช่วยแนะนำครับ\n\n' +
       'ขอบคุณที่ใช้บริการ iM Sticker Shop ❤️',
+  };
+}
+
+// ข้อความตอบกลับตารางราคาปกติ
+function createPriceGuideMessage() {
+  return {
+    type: 'text',
+    text:
+      '📌 ร้าน iM Sticker\n\n' +
+      '💰 ตารางราคาสินค้าทั่วไป (ไม่ใช่โปรโมชั่น)\n' +
+      'ใช้สำหรับสติ๊กเกอร์ / ธีม / อิโมจิ / เมโลดี้ LINE\n\n' +
+      '📮 อัปเดตราคา 01/07/69\n' +
+      'หมายเหตุ: ราคาอาจมีการปรับขึ้นได้ตลอดเวลา\n\n' +
+      '💵 อัตราค่าบริการ\n\n' +
+      '📌 10 เหรียญ = 5 บาท\n' +
+      '📌 50 เหรียญ = 25 บาท\n' +
+      '📌 70 เหรียญ = 35 บาท\n' +
+      '📌 85 เหรียญ = 42 บาท\n\n' +
+      '📌 100 เหรียญ = 50 บาท\n' +
+      '📌 120 เหรียญ = 60 บาท\n' +
+      '📌 130 เหรียญ = 65 บาท\n' +
+      '📌 150 เหรียญ = 75 บาท\n\n' +
+      '🎁 ทางร้านจัดส่งสินค้าในรูปแบบของขวัญ (Gift) ให้กับบัญชี LINE ของผู้รับ\n\n' +
+      '❌ ไม่ใช่การเติมเหรียญเข้าบัญชี LINE ของลูกค้า\n\n' +
+      '💬 หากต้องการสั่งซื้อ สามารถส่งลิงก์สินค้ามาสอบถามแอดมินได้เลยครับ ❤️',
   };
 }
 
@@ -407,7 +448,51 @@ export async function POST(request) {
 
       if (!replyToken) continue;
 
-      // ตรวจสอบคำถามเกี่ยวกับวิธีสั่งซื้อ
+      // ระบบตอบกลับโปรโมชั่นเดิม
+      if (['โปร', 'โปรโมชั่น'].includes(messageText)) {
+        const products = await getPromotionProducts();
+
+        if (products.length === 0) {
+          await replyToLine(replyToken, {
+            type: 'text',
+            text: 'ขณะนี้ยังไม่มีสินค้าลดราคาจากครีเอเตอร์ครับ ฝากติดตามโปรโมชั่นใหม่ ๆ ได้ที่ iM Sticker Pro นะครับ 😊',
+          });
+
+          continue;
+        }
+
+        const bubbles = [
+          ...products.map(createProductBubble),
+          createMorePromotionsBubble(),
+        ];
+
+        await replyToLine(replyToken, {
+          type: 'flex',
+          altText: `โปรโมชั่นจากครีเอเตอร์ ${products.length} รายการ พร้อมดูโปรโมชั่นทั้งหมด`,
+          contents: {
+            type: 'carousel',
+            contents: bubbles,
+          },
+        });
+
+        continue;
+      }
+
+      // ระบบตอบกลับตารางราคาปกติ
+      const isPriceQuestion = PRICE_KEYWORDS.some(keyword =>
+        messageText.includes(keyword)
+      );
+
+      if (isPriceQuestion) {
+        await replyToLine(
+          replyToken,
+          createPriceGuideMessage()
+        );
+
+        continue;
+      }
+
+      // ระบบตอบกลับวิธีสั่งซื้อ
       const isPurchaseQuestion = PURCHASE_KEYWORDS.some(keyword =>
         messageText.includes(keyword)
       );
@@ -420,34 +505,6 @@ export async function POST(request) {
 
         continue;
       }
-
-      // ระบบตอบกลับโปรโมชั่นเดิม
-      if (!['โปร', 'โปรโมชั่น'].includes(messageText)) continue;
-
-      const products = await getPromotionProducts();
-
-      if (products.length === 0) {
-        await replyToLine(replyToken, {
-          type: 'text',
-          text: 'ขณะนี้ยังไม่มีสินค้าลดราคาจากครีเอเตอร์ครับ ฝากติดตามโปรโมชั่นใหม่ ๆ ได้ที่ iM Sticker Pro นะครับ 😊',
-        });
-
-        continue;
-      }
-
-      const bubbles = [
-        ...products.map(createProductBubble),
-        createMorePromotionsBubble(),
-      ];
-
-      await replyToLine(replyToken, {
-        type: 'flex',
-        altText: `โปรโมชั่นจากครีเอเตอร์ ${products.length} รายการ พร้อมดูโปรโมชั่นทั้งหมด`,
-        contents: {
-          type: 'carousel',
-          contents: bubbles,
-        },
-      });
     }
 
     return Response.json({ success: true });
