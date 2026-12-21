@@ -25,6 +25,11 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <meta
+          name="google-adsense-account"
+          content="ca-pub-6522057867785209"
+        />
+
         <Script
           id="google-adsense"
           async
