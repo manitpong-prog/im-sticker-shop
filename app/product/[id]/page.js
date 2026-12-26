@@ -306,6 +306,18 @@ export default async function ProductDetailPage({ params }) {
               imageList={imageList}
               isAnimated={isAnimated}
             />
+            {lineStoreUrl ? (
+               <a
+                 href={lineStoreUrl}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="เปิดสินค้าใน LINE STORE"
+                 className="absolute right-6 top-6 z-10 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#06C755] px-4 text-xs font-black text-white shadow-lg shadow-green-500/30 transition hover:bg-[#04a947] active:scale-95"
+               >
+                 <span>↗</span>
+                 แชร์ลิ้งค์ไปที่ LINE
+               </a>
+            ) : null}
           </div>
 
           <div>
